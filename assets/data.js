@@ -71,6 +71,18 @@ const addons = [
 
 const portfolio = [
   {
+    id:'perfume-mansion-website',
+    type:'Website',
+    client:'Perfume Mansion',
+    title:'Perfume Mansion — E-commerce Website Transformation',
+    result:'Website redesign · Product SEO optimisation',
+    caption:'Perfume Mansion, Sri Lanka · Before-and-after WooCommerce website transformation by Sha Digii, featuring premium homepage design, mobile optimisation, product uploads, SEO, image optimisation and enhanced product presentation.',
+    mediaType:'video',
+    poster:'assets/portfolio/perfume-mansion-website-redesign-poster.jpg',
+    video:'assets/portfolio/perfume-mansion-website-redesign.mp4',
+    externalUrl:'https://perfumemansion.lk/'
+  },
+  {
     id:'pt-hardware-creatives', type:'Post', client:'Premium Traders', title:'Premium hardware, built to stand out',
     result:'35–40 orders from this post', caption:'Premium Traders, Colombo · Aluminium & hardware · Product-focused creatives built to drive orders',
     mediaType:'gallery', autoSlide:true,
@@ -229,4 +241,4 @@ const hrServices = [
   { icon:'＋', title:'Employee onboarding', text:'Joining documents, employee files, induction checklists and onboarding coordination.' },
   { icon:'↗', title:'Employee offboarding', text:'Resignation documents, exit interviews, clearance and final settlement support.' },
   { icon:'◎', title:'Disciplinary & employee relations', text:'Warning letters, show-cause documentation, grievance documentation and disciplinary process support.' }
-];
+];  
