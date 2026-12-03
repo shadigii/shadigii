@@ -47,3 +47,332 @@
 .hr-contact-note strong{font-size:.92rem}
 .hr-contact-note>div>span{display:block;color:var(--muted);font-size:.78rem;margin-top:3px}.hr-contact-note strong span{display:inline;color:inherit;font-size:inherit;margin:0}
 @media(max-width:680px){.hr-package-grid{grid-template-columns:1fr}.hr-contact-note{align-items:flex-start;flex-direction:column}}
+
+/* ==================================================
+   SHA DIGII — CLIENT REVIEW CAROUSEL
+   Scoped exclusively to the testimonial section
+   ================================================== */
+
+[data-testimonials].sd-review-carousel {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Horizontal review track */
+
+.sd-review-carousel .sd-review-track {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.sd-review-carousel .sd-review-track::-webkit-scrollbar {
+  display: none;
+}
+
+/* Desktop — three reviews in one row */
+
+.sd-review-carousel .testimonial {
+  flex: 0 0 calc((100% - 28px) / 3);
+  min-width: 0;
+  height: 310px;
+  box-sizing: border-box;
+  scroll-snap-align: start;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 23px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(255,255,255,.035),
+    rgba(255,255,255,.012)
+  );
+}
+
+/* Latest client recommendation */
+
+.sd-review-carousel .featured-testimonial {
+  border-color: rgba(41,217,255,.25);
+
+  background: linear-gradient(
+    145deg,
+    rgba(41,217,255,.055),
+    rgba(76,120,255,.018)
+  );
+}
+
+/* Review header */
+
+.sd-review-carousel .review-head {
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 14px;
+}
+
+.sd-review-carousel .stars {
+  color: #ffd568;
+}
+
+/* Compact review content */
+
+.sd-review-carousel .sd-review-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 3px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(125,234,255,.25) transparent;
+}
+
+.sd-review-carousel .review-preview {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  overflow: hidden;
+
+  font-size: .9rem;
+  line-height: 1.7;
+  color: #d7e0ee;
+  overflow-wrap: anywhere;
+}
+
+/* Full review reading */
+
+.sd-review-carousel .sd-review-body:has(
+  .review-more[open]
+) .review-preview {
+  display: none;
+}
+
+.sd-review-carousel .review-more {
+  margin-top: 12px;
+}
+
+.sd-review-carousel .review-more summary {
+  color: #7deaff;
+  font-size: .8rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.sd-review-carousel .review-more[open] {
+  margin-top: 0;
+}
+
+.sd-review-carousel .review-more > div {
+  font-size: .88rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+/* Client name and Facebook review link */
+
+.sd-review-carousel .review-client {
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  margin-top: 15px;
+  padding-top: 13px;
+  gap: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.sd-review-carousel .review-client strong {
+  color: var(--text);
+  font-size: .9rem;
+}
+
+.sd-review-carousel .review-client a {
+  color: #7deaff;
+  font-size: .72rem;
+  font-weight: 800;
+}
+
+.sd-review-carousel .review-client a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+/* Carousel navigation */
+
+.sd-review-carousel .sd-review-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.sd-review-carousel .sd-review-controls[hidden] {
+  display: none;
+}
+
+.sd-review-carousel [data-review-prev],
+.sd-review-carousel [data-review-next] {
+  display: grid;
+  place-items: center;
+
+  width: 40px;
+  height: 40px;
+  padding: 0;
+
+  border: 1px solid var(--line);
+  border-radius: 50%;
+
+  color: #e8f7ff;
+  background: rgba(255,255,255,.035);
+
+  font-size: 25px;
+  line-height: 1;
+  cursor: pointer;
+
+  transition: .2s ease;
+}
+
+.sd-review-carousel [data-review-prev]:hover,
+.sd-review-carousel [data-review-next]:hover {
+  border-color: #29d9ff;
+  color: #29d9ff;
+  background: rgba(41,217,255,.08);
+}
+
+/* Pagination dots */
+
+.sd-review-carousel .sd-review-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+.sd-review-carousel .sd-review-dots button {
+  display: grid;
+  place-items: center;
+
+  width: 22px;
+  height: 30px;
+  padding: 0;
+
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.sd-review-carousel .sd-review-dots button::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(157,176,206,.35);
+  transition: .25s ease;
+}
+
+.sd-review-carousel .sd-review-dots button.active::after {
+  width: 16px;
+  background: #29d9ff;
+  box-shadow: 0 0 10px rgba(41,217,255,.25);
+}
+
+/* Pause and play control */
+
+.sd-review-carousel [data-review-pause] {
+  min-height: 36px;
+  padding: 7px 12px;
+
+  border: 1px solid var(--line);
+  border-radius: 10px;
+
+  background: rgba(255,255,255,.025);
+  color: var(--muted);
+
+  font-size: .72rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.sd-review-carousel [data-review-pause]:hover {
+  color: #29d9ff;
+  border-color: #29d9ff;
+}
+
+/* Keyboard accessibility */
+
+.sd-review-carousel button:focus-visible,
+.sd-review-carousel a:focus-visible,
+.sd-review-carousel summary:focus-visible,
+.sd-review-carousel .sd-review-track:focus-visible {
+  outline: 2px solid #29d9ff;
+  outline-offset: -2px;
+}
+
+/* Tablet — two reviews in one row */
+
+@media (max-width: 1020px) {
+
+  .sd-review-carousel .testimonial {
+    flex-basis: calc((100% - 14px) / 2);
+  }
+
+}
+
+/* Mobile — one review with swipe navigation */
+
+@media (max-width: 680px) {
+
+  .sd-review-carousel .testimonial {
+    flex-basis: 100%;
+    height: 320px;
+    padding: 20px;
+    border-radius: 19px;
+  }
+
+  .sd-review-carousel .review-preview {
+    font-size: .88rem;
+    line-height: 1.7;
+  }
+
+  .sd-review-carousel .sd-review-controls {
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .sd-review-carousel [data-review-prev],
+  .sd-review-carousel [data-review-next] {
+    width: 36px;
+    height: 36px;
+    font-size: 22px;
+  }
+
+}
+
+/* Accessibility — reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .sd-review-carousel *,
+  .sd-review-carousel *::after {
+    transition: none !important;
+  }
+
+}
+
+/* END — SHA DIGII CLIENT REVIEW CAROUSEL */
