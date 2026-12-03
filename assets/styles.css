@@ -373,6 +373,19 @@
     transition: none !important;
   }
 
+/* Fix testimonial Read more / Read less text rotation */
+
+.sd-review-carousel .review-more summary .sd-read-label {
+  transform: none !important;
+  font-size: .8rem;
+  white-space: nowrap;
+}
+
+.sd-review-carousel .review-more summary {
+  align-items: center;
+  gap: 8px;
+}
+   
 }
 
 /* END — SHA DIGII CLIENT REVIEW CAROUSEL */
