@@ -220,8 +220,300 @@ function setupPlanners(){
 }
 
 function renderTestimonials(){
-  document.querySelectorAll('[data-testimonials]').forEach(w=>{w.innerHTML=testimonials.map((t,i)=>{const paras=t.text.split('\n\n'), first=paras[0], rest=paras.slice(1);return `<article class="testimonial ${i===0?'featured-testimonial':''}"><div class="review-head"><span class="stars" aria-label="5 star review">★★★★★</span><span>Client recommendation</span></div><p class="review-preview">${escapeHtml(first)}</p><details class="review-more"><summary>Read more <span>＋</span></summary><div>${rest.map(p=>`<p>${escapeHtml(p)}</p>`).join('')}</div></details><div class="review-client"><strong>${escapeHtml(t.client)}</strong><a href="${SITE.facebookReviews}" target="_blank" rel="noopener">View Facebook reviews ↗</a></div></article>`;}).join('');});
+  document.querySelectorAll('[data-testimonials]').forEach(root=>{
+
+    root.classList.add('sd-review-carousel');
+
+    root.innerHTML=`
+      <div class="sd-review-track"
+           role="region"
+           aria-label="Client recommendations"
+           tabindex="0">
+
+        ${testimonials.map((t,i)=>{
+
+          const paras=t.text.split('\n\n');
+
+          return `
+            <article class="testimonial ${i===0?'featured-testimonial':''}">
+
+              <div class="review-head">
+                <span class="stars" aria-hidden="true">★★★★★</span>
+                <span>Client recommendation</span>
+              </div>
+
+              <div class="sd-review-body">
+
+                <p class="review-preview">
+                  ${escapeHtml(paras[0])}
+                </p>
+
+                <details class="review-more">
+
+                  <summary>
+                    <span class="sd-read-label">Read more</span>
+                    <span>＋</span>
+                  </summary>
+
+                  <div>
+                    ${paras.map(p=>`<p>${escapeHtml(p)}</p>`).join('')}
+                  </div>
+
+                </details>
+
+              </div>
+
+              <div class="review-client">
+                <strong>${escapeHtml(t.client)}</strong>
+
+                <a href="${escapeHtml(SITE.facebookReviews)}"
+                   target="_blank"
+                   rel="noopener">
+                  View Facebook reviews ↗
+                </a>
+              </div>
+
+            </article>
+          `;
+
+        }).join('')}
+
+      </div>
+
+      <div class="sd-review-controls">
+
+        <button type="button"
+                data-review-prev
+                aria-label="Previous reviews">
+          ‹
+        </button>
+
+        <div class="sd-review-dots"
+             aria-label="Review positions">
+        </div>
+
+        <button type="button"
+                data-review-next
+                aria-label="Next reviews">
+          ›
+        </button>
+
+        <button type="button"
+                data-review-pause
+                aria-label="Pause automatic sliding">
+          Pause
+        </button>
+
+      </div>
+    `;
+
+    const track=root.querySelector('.sd-review-track');
+    const dots=root.querySelector('.sd-review-dots');
+    const controls=root.querySelector('.sd-review-controls');
+    const pause=root.querySelector('[data-review-pause]');
+
+    const reduced=window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    );
+
+    let positions=[0];
+    let paused=reduced.matches;
+    let lastManual=0;
+
+    const current=()=>positions.reduce(
+      (best,x,i)=>
+        Math.abs(x-track.scrollLeft)<
+        Math.abs(positions[best]-track.scrollLeft)
+        ?i:best,
+      0
+    );
+
+    const sync=()=>{
+
+      const index=current();
+
+      dots.querySelectorAll('button').forEach((b,i)=>{
+
+        b.classList.toggle('active',i===index);
+
+        if(i===index){
+          b.setAttribute('aria-current','true');
+        }else{
+          b.removeAttribute('aria-current');
+        }
+
+      });
+
+    };
+
+    const go=index=>{
+
+      const count=positions.length;
+      const next=(index+count)%count;
+      const wrap=index<0||index>=count;
+
+      track.scrollTo({
+        left:positions[next],
+        behavior:wrap||reduced.matches?'auto':'smooth'
+      });
+
+    };
+
+    const measure=()=>{
+
+      const cards=[...track.children];
+
+      const max=Math.max(
+        0,
+        track.scrollWidth-track.clientWidth
+      );
+
+      positions=[0];
+
+      if(cards.length){
+
+        cards.forEach(card=>{
+
+          const x=Math.min(
+            max,
+            Math.max(
+              0,
+              card.offsetLeft-cards[0].offsetLeft
+            )
+          );
+
+          if(x-positions[positions.length-1]>1){
+            positions.push(x);
+          }
+
+        });
+
+      }
+
+      if(max-positions[positions.length-1]>1){
+        positions.push(max);
+      }
+
+      dots.innerHTML=positions.map((_,i)=>`
+        <button type="button"
+                data-review-position="${i}"
+                aria-label="Go to review position ${i+1}">
+        </button>
+      `).join('');
+
+      controls.hidden=positions.length<=1;
+
+      sync();
+
+    };
+
+    const manual=()=>{
+      lastManual=Date.now();
+    };
+
+    const updatePause=()=>{
+
+      pause.textContent=paused?'Play':'Pause';
+
+      pause.setAttribute(
+        'aria-label',
+        paused
+          ?'Start automatic sliding'
+          :'Pause automatic sliding'
+      );
+
+    };
+
+    root.querySelector('[data-review-prev]')
+      .addEventListener('click',()=>{
+        manual();
+        go(current()-1);
+      });
+
+    root.querySelector('[data-review-next]')
+      .addEventListener('click',()=>{
+        manual();
+        go(current()+1);
+      });
+
+    dots.addEventListener('click',e=>{
+
+      const b=e.target.closest('[data-review-position]');
+
+      if(b){
+        manual();
+        go(Number(b.dataset.reviewPosition));
+      }
+
+    });
+
+    pause.addEventListener('click',()=>{
+      paused=!paused;
+      manual();
+      updatePause();
+    });
+
+    root.querySelectorAll('.review-more').forEach(details=>{
+
+      details.addEventListener('toggle',()=>{
+
+        details.querySelector('.sd-read-label').textContent=
+          details.open?'Read less':'Read more';
+
+        manual();
+
+      });
+
+    });
+
+    track.addEventListener('scroll',sync,{passive:true});
+
+    track.addEventListener(
+      'pointerdown',
+      manual,
+      {passive:true}
+    );
+
+    track.addEventListener(
+      'wheel',
+      manual,
+      {passive:true}
+    );
+
+    window.addEventListener('resize',measure);
+
+    measure();
+    updatePause();
+
+    setInterval(()=>{
+
+      const rect=root.getBoundingClientRect();
+
+      const hovered=
+        window.matchMedia('(hover: hover)').matches&&
+        root.matches(':hover');
+
+      if(
+        paused||
+        document.hidden||
+        positions.length<=1||
+        hovered||
+        root.contains(document.activeElement)||
+        root.querySelector('details[open]')||
+        Date.now()-lastManual<5500||
+        rect.bottom<0||
+        rect.top>window.innerHeight
+      ){
+        return;
+      }
+
+      go(current()+1);
+
+    },5500);
+
+  });
 }
+
 function renderFaq(){const w=document.querySelector('[data-faq]');if(!w)return;w.innerHTML=faqs.map((f,i)=>`<details ${i===0?'open':''}><summary><span>${String(i+1).padStart(2,'0')}</span><b>${escapeHtml(f.q)}</b><i>＋</i></summary><div>${escapeHtml(f.a)}</div></details>`).join('');}
 
 function init(){
