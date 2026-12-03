@@ -48,6 +48,7 @@
 .hr-contact-note>div>span{display:block;color:var(--muted);font-size:.78rem;margin-top:3px}.hr-contact-note strong span{display:inline;color:inherit;font-size:inherit;margin:0}
 @media(max-width:680px){.hr-package-grid{grid-template-columns:1fr}.hr-contact-note{align-items:flex-start;flex-direction:column}}
 
+
 /* ==================================================
    SHA DIGII — CLIENT REVIEW CAROUSEL
    Scoped exclusively to the testimonial section
@@ -58,6 +59,7 @@
   width: 100%;
   min-width: 0;
 }
+
 
 /* Horizontal review track */
 
@@ -80,6 +82,7 @@
 .sd-review-carousel .sd-review-track::-webkit-scrollbar {
   display: none;
 }
+
 
 /* Desktop — three reviews in one row */
 
@@ -104,6 +107,7 @@
   );
 }
 
+
 /* Latest client recommendation */
 
 .sd-review-carousel .featured-testimonial {
@@ -115,6 +119,7 @@
     rgba(76,120,255,.018)
   );
 }
+
 
 /* Review header */
 
@@ -128,6 +133,7 @@
 .sd-review-carousel .stars {
   color: #ffd568;
 }
+
 
 /* Compact review content */
 
@@ -152,6 +158,7 @@
   color: #d7e0ee;
   overflow-wrap: anywhere;
 }
+
 
 /* Full review reading */
 
@@ -182,6 +189,7 @@
   overflow-wrap: anywhere;
 }
 
+
 /* Client name and Facebook review link */
 
 .sd-review-carousel .review-client {
@@ -208,6 +216,7 @@
   color: #fff;
   text-decoration: underline;
 }
+
 
 /* Carousel navigation */
 
@@ -253,6 +262,7 @@
   background: rgba(41,217,255,.08);
 }
 
+
 /* Pagination dots */
 
 .sd-review-carousel .sd-review-dots {
@@ -292,6 +302,7 @@
   box-shadow: 0 0 10px rgba(41,217,255,.25);
 }
 
+
 /* Pause and play control */
 
 .sd-review-carousel [data-review-pause] {
@@ -314,6 +325,7 @@
   border-color: #29d9ff;
 }
 
+
 /* Keyboard accessibility */
 
 .sd-review-carousel button:focus-visible,
@@ -324,6 +336,7 @@
   outline-offset: -2px;
 }
 
+
 /* Tablet — two reviews in one row */
 
 @media (max-width: 1020px) {
@@ -333,6 +346,7 @@
   }
 
 }
+
 
 /* Mobile — one review with swipe navigation */
 
@@ -364,6 +378,50 @@
 
 }
 
+
+/* ==================================================
+   FIX — TESTIMONIAL READ MORE / READ LESS ALIGNMENT
+   Applies to all devices and screen sizes
+   ================================================== */
+
+.sd-review-carousel .review-more summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 1.5;
+}
+
+
+/* Keep Read more and Read less text horizontal */
+
+.sd-review-carousel .review-more summary > .sd-read-label,
+.sd-review-carousel .review-more[open] summary > .sd-read-label {
+  display: inline-block;
+  transform: none !important;
+  rotate: none !important;
+  transition: none !important;
+
+  font-size: .8rem;
+  font-weight: 800;
+  white-space: nowrap;
+  line-height: 1.5;
+}
+
+
+/* Rotate only the plus icon */
+
+.sd-review-carousel .review-more summary > span:last-child {
+  display: inline-block;
+  transform: rotate(0deg);
+  transform-origin: center;
+  flex-shrink: 0;
+}
+
+.sd-review-carousel .review-more[open] summary > span:last-child {
+  transform: rotate(45deg);
+}
+
+
 /* Accessibility — reduced motion */
 
 @media (prefers-reduced-motion: reduce) {
@@ -373,19 +431,7 @@
     transition: none !important;
   }
 
-/* Fix testimonial Read more / Read less text rotation */
-
-.sd-review-carousel .review-more summary .sd-read-label {
-  transform: none !important;
-  font-size: .8rem;
-  white-space: nowrap;
 }
 
-.sd-review-carousel .review-more summary {
-  align-items: center;
-  gap: 8px;
-}
-   
-}
 
 /* END — SHA DIGII CLIENT REVIEW CAROUSEL */
